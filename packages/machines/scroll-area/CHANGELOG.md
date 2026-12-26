@@ -1,5 +1,20 @@
 # @zag-js/scroll-area
 
+## 1.50.0
+
+### Patch Changes
+
+- [#3878](https://github.com/chakra-ui/zag/pull/3878)
+  [`3efbc4f`](https://github.com/chakra-ui/zag/commit/3efbc4f7bb4a31c297b6d87b6b96f5b9f92af6e7) Thanks
+  [@dylanpulver](https://github.com/dylanpulver)! - - Fix missing `data-scrolling` on the thumb.
+- Updated dependencies [[`861d5e7`](https://github.com/chakra-ui/zag/commit/861d5e77a2d36bd84bcc194a0435a39974ac4fa3),
+  [`f71cbaf`](https://github.com/chakra-ui/zag/commit/f71cbafb230d5abdd46af6ee84fb2c9e98897911)]:
+  - @zag-js/dom-query@1.50.0
+  - @zag-js/utils@1.50.0
+  - @zag-js/core@1.50.0
+  - @zag-js/anatomy@1.50.0
+  - @zag-js/types@1.50.0
+
 ## 1.49.5
 
 ### Patch Changes
