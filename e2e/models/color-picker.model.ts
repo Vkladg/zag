@@ -109,6 +109,10 @@ export class ColorPickerModel extends Model {
     return expect(this.channelThumb(channel)).toBeFocused()
   }
 
+  seeChannelThumbHasValue(channel: Channel, value: string) {
+    return expect(this.channelThumb(channel)).toHaveAttribute("aria-valuenow", value)
+  }
+
   seeAreaThumbIsDisabled() {
     return expect(this.areaThumb).toHaveAttribute("aria-disabled", "true")
   }

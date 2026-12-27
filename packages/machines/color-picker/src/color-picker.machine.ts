@@ -1,5 +1,5 @@
 import { parseColor, type Color } from "@zag-js/color-utils"
-import { createGuards, createMachine, type Scope } from "@zag-js/core"
+import { createGuards, createMachine, type Params, type Scope } from "@zag-js/core"
 import { trackDismissableElement } from "@zag-js/dismissable"
 import {
   AnimationFrame,
@@ -504,9 +504,10 @@ export const machine = createMachine<ColorPickerSchema>({
         const color = v.withChannelValue(xChannel, xValue).withChannelValue(yChannel, yValue)
         context.set("value", color)
       },
-      setChannelColorFromPoint({ context, event, computed, scope, prop }) {
+      setChannelColorFromPoint(params) {
+        const { context, event, scope, prop } = params
         const channel = event.channel || context.get("activeId")
-        const normalizedValue = event.format ? context.get("value").toFormat(event.format) : computed("areaValue")
+        const normalizedValue = getSliderColor(params)
 
         const percent = dom.getChannelSliderValueFromPoint(scope, event.point, channel, prop("dir"))
         if (!percent) return
@@ -581,12 +582,14 @@ export const machine = createMachine<ColorPickerSchema>({
           valueAsString: color.toString(context.get("format")),
         })
       },
-      incrementChannel({ context, event }) {
-        const color = context.get("value").incrementChannel(event.channel, event.step)
+      incrementChannel(params) {
+        const { context, event } = params
+        const color = getSliderColor(params).incrementChannel(event.channel, event.step)
         context.set("value", color)
       },
-      decrementChannel({ context, event }) {
-        const color = context.get("value").decrementChannel(event.channel, event.step)
+      decrementChannel(params) {
+        const { context, event } = params
+        const color = getSliderColor(params).decrementChannel(event.channel, event.step)
         context.set("value", color)
       },
       incrementAreaXChannel({ context, event, computed }) {
@@ -609,14 +612,16 @@ export const machine = createMachine<ColorPickerSchema>({
         const color = computed("areaValue").decrementChannel(yChannel, event.step)
         context.set("value", color)
       },
-      setChannelToMax({ context, event }) {
-        const value = context.get("value")
+      setChannelToMax(params) {
+        const { context, event } = params
+        const value = getSliderColor(params)
         const range = value.getChannelRange(event.channel)
         const color = value.withChannelValue(event.channel, range.maxValue)
         context.set("value", color)
       },
-      setChannelToMin({ context, event }) {
-        const value = context.get("value")
+      setChannelToMin(params) {
+        const { context, event } = params
+        const value = getSliderColor(params)
         const range = value.getChannelRange(event.channel)
         const color = value.withChannelValue(event.channel, range.minValue)
         context.set("value", color)
@@ -685,6 +690,11 @@ export const machine = createMachine<ColorPickerSchema>({
     },
   },
 })
+
+// The channel may be missing in the stored format, e.g. `hue` in `rgba`
+function getSliderColor({ context, event, computed }: Params<ColorPickerSchema>) {
+  return event.format ? context.get("value").toFormat(event.format) : computed("areaValue")
+}
 
 function syncChannelInputs(scope: Scope, currentValue: Color, nextValue?: Color) {
   const channelInputEls = dom.getChannelInputEls(scope)

@@ -152,6 +152,27 @@ test.describe("color-picker", () => {
     await I.seeValueText("hsla(0, 100%, 50%, 0.5)")
   })
 
+  test("[slider] should change hue with the keyboard in rgba format", async () => {
+    await I.clickControls()
+    await I.controls.select("format", "rgba")
+    await I.clickTrigger()
+    await I.seeAreaThumbIsFocused()
+    await I.pressKey("Tab")
+    await I.seeChannelThumbIsFocused("hue")
+
+    await I.pressKey("ArrowRight", 2)
+    await I.seeChannelThumbHasValue("hue", "2")
+
+    await I.pressKey("PageUp")
+    await I.seeChannelThumbHasValue("hue", "12")
+
+    await I.pressKey("End")
+    await I.seeChannelThumbHasValue("hue", "360")
+
+    await I.pressKey("Home")
+    await I.seeChannelThumbHasValue("hue", "0")
+  })
+
   test("[pointer] pointer up after area scrub should not close picker", async () => {
     await I.clickTrigger()
     await I.seeColorPicker()
