@@ -94,7 +94,7 @@ export const machine = createMachine<RadioGroupSchema>({
         actions: ["setValue", "dispatchChangeEvent"],
       },
       {
-        actions: ["setValue"],
+        actions: ["setValue", "restoreInputElements"],
       },
     ],
     SET_HOVERED: {
@@ -177,6 +177,12 @@ export const machine = createMachine<RadioGroupSchema>({
         const inputs = dom.getInputEls(scope)
         inputs.forEach((input) => {
           input.checked = input.value === context.get("value")
+        })
+      },
+      restoreInputElements({ action }) {
+        // Runs after the parent's update renders, so an accepted value isn't undone
+        queueMicrotask(() => {
+          action(["syncInputElements"])
         })
       },
       cleanupObserver({ refs }) {
